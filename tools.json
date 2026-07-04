@@ -1,0 +1,77 @@
+{
+  "_comment": "Ready-to-use function/tool schemas for the mpep.io API. Each entry is {name, description, parameters} where parameters is JSON Schema. Use `parameters` directly as Anthropic tool `input_schema`; wrap as {type:'function', function:{...}} for OpenAI. Back each tool with a call to the matching mpep.io REST endpoint (see openapi.json).",
+  "tools": [
+    {
+      "name": "mpep_search",
+      "description": "Full-text search across all 736 USPTO MPEP sections (BM25). Returns owning section numbers and snippets. Follow up with mpep_get_section.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "q": { "type": "string", "description": "the search query" },
+          "scope": { "type": "string", "enum": ["all", "structured"], "default": "all" },
+          "limit": { "type": "integer", "default": 10 }
+        },
+        "required": ["q"]
+      }
+    },
+    {
+      "name": "mpep_get_section",
+      "description": "Full text of an MPEP section with its cited authorities. Accepts '2143', '2143.01', '2143.01(a)', 'MPEP 706.07'. Long sections paginate via part.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "number": { "type": "string" },
+          "part": { "type": "integer", "default": 1 }
+        },
+        "required": ["number"]
+      }
+    },
+    {
+      "name": "mpep_resolve_citation",
+      "description": "Resolve a citation to its target and where the MPEP discusses it. Accepts 'MPEP 2143.01', '35 U.S.C. 103', '37 CFR 1.111', a case name like 'KSR', or a reporter cite like '550 U.S. 398'. Statutes return full text; cases return an AI holding summary.",
+      "parameters": {
+        "type": "object",
+        "properties": { "q": { "type": "string" } },
+        "required": ["q"]
+      }
+    },
+    {
+      "name": "mpep_what_cites",
+      "description": "Reverse citation lookup: every MPEP section that cites a given case or statute, with mention counts and the propositions it is cited for.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "authority": { "type": "string", "description": "case name or statute cite" },
+          "limit": { "type": "integer", "default": 25 }
+        },
+        "required": ["authority"]
+      }
+    },
+    {
+      "name": "mpep_read_case",
+      "description": "Full opinion text of a cited case (public judicial record). Accepts a short name ('KSR') or reporter cite ('550 U.S. 398'). Long opinions paginate via part.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "case": { "type": "string" },
+          "part": { "type": "integer", "default": 1 }
+        },
+        "required": ["case"]
+      }
+    },
+    {
+      "name": "mpep_get_form_paragraph",
+      "description": "USPTO examiner form paragraph text by number (e.g. '7.30.01').",
+      "parameters": {
+        "type": "object",
+        "properties": { "number": { "type": "string" } },
+        "required": ["number"]
+      }
+    },
+    {
+      "name": "mpep_coverage",
+      "description": "Corpus edition/revision and structured-vs-raw coverage by chapter.",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@mpep/client",
+  "version": "0.1.0",
+  "description": "Dependency-free client for the mpep.io API — the USPTO MPEP as structured, citable data for LLM agents.",
+  "keywords": ["mpep", "uspto", "patent", "patent-law", "llm", "agents", "mcp", "rag", "legaltech"],
+  "homepage": "https://mpep.io",
+  "license": "MIT",
+  "author": "Patent Agentic LLC <hello@mpep.io>",
+  "repository": { "type": "git", "url": "https://github.com/mpep-io/mpep.git", "directory": "typescript" },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  }
+}
